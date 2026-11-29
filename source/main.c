@@ -157,7 +157,7 @@ static void action_save(AppState *app) {
     if (bmp_save_next(&app->canvas, savedPath, sizeof(savedPath))) {
         char msg[64];
         const char *slash = strrchr(savedPath, '/');
-        snprintf(msg, sizeof(msg), "Guardado: %s", slash ? slash + 1 : savedPath);
+        snprintf(msg, sizeof(msg), "Guardado: %.50s", slash ? slash + 1 : savedPath);
         set_status(app, msg);
     } else {
         set_status(app, "Error al guardar en SD (sdmc:/3ds/paintings)");

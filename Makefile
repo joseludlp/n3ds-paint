@@ -7,6 +7,12 @@ $(error "Please set DEVKITARM in your environment. export DEVKITARM=<path to>dev
 endif
 
 TOPDIR ?= $(CURDIR)
+
+export APP_TITLE		:=	Pintura 3DS
+export APP_DESCRIPTION	:=	App simple para pintar y guardar dibujos en SD
+export APP_AUTHOR		:=	N3DS Homebrew
+export APP_ICON			:=	$(TOPDIR)/meta/icon.png
+
 include $(DEVKITARM)/3ds_rules
 
 #---------------------------------------------------------------------------------
@@ -21,11 +27,6 @@ BUILD		:=	build
 SOURCES		:=	source
 DATA		:=	data
 INCLUDES	:=	include
-
-export APP_TITLE		:=	Pintura 3DS
-export APP_DESCRIPTION	:=	App simple para pintar y guardar dibujos en SD
-export APP_AUTHOR		:=	N3DS Homebrew
-export APP_ICON			:=	$(TOPDIR)/meta/icon.png
 
 BANNERTOOL	:=	bannertool
 MAKEROM		:=	makerom
@@ -117,7 +118,7 @@ DEPENDS	:=	$(OFILES:.o=.d)
 #---------------------------------------------------------------------------------
 # main targets
 #---------------------------------------------------------------------------------
-$(OUTPUT).3dsx	:	$(OUTPUT).elf $(_3DSXDEPS)
+$(OUTPUT).3dsx	:	$(OUTPUT).elf $(OUTPUT).smdh
 $(OUTPUT).elf	:	$(OFILES)
 
 $(TOPDIR)/$(BUILD)/$(TARGET).bnr: $(TOPDIR)/meta/banner.png $(TOPDIR)/meta/audio.wav

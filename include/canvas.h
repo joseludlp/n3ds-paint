@@ -1,5 +1,5 @@
-#ifndef CANVAS_H
-#define CANVAS_H
+#ifndef N3DS_CANVAS_H
+#define N3DS_CANVAS_H
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -61,4 +61,4 @@ bool canvas_flood_fill(Canvas *c, int startX, int startY, Color replacement);
 void canvas_push_undo(Canvas *c);
 bool canvas_undo(Canvas *c);
 
-#endif /* CANVAS_H */
+#endif /* N3DS_CANVAS_H */

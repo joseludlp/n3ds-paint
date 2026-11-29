@@ -18,23 +18,24 @@ jobs:
       - name: Install build tools dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git build-essential ca-certificates
+          apt-get install -y --no-install-recommends git build-essential ca-certificates curl unzip
 
-      - name: Configure git safe directory
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Configure git safe directory and https rewrite
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config --global url."https://github.com/".insteadOf "git://github.com/"
 
-      - name: Build bannertool
+      - name: Install bannertool
         run: |
           git clone --recursive https://github.com/Epicpkmn11/bannertool.git /tmp/bannertool
           make -C /tmp/bannertool
           make -C /tmp/bannertool install
 
-      - name: Build makerom
+      - name: Install makerom
         run: |
-          git clone https://github.com/3DSGuy/Project_CTR.git /tmp/Project_CTR
-          make -C /tmp/Project_CTR/makerom deps
-          make -C /tmp/Project_CTR/makerom
-          install -m 755 /tmp/Project_CTR/makerom/bin/makerom /usr/local/bin/makerom
+          curl -sL https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.19.0/makerom-v0.19.0-ubuntu_x86_64.zip -o /tmp/makerom.zip
+          unzip -o /tmp/makerom.zip -d /tmp/makerom_bin
+          install -m 755 /tmp/makerom_bin/makerom /usr/local/bin/makerom
 
       - name: Build .3dsx and .cia
         run: |

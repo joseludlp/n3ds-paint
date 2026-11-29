@@ -22,7 +22,7 @@ include $(DEVKITARM)/3ds_rules
 # DATA is a list of directories containing data files
 # INCLUDES is a list of directories containing header files
 #---------------------------------------------------------------------------------
-TARGET		:=	$(notdir $(CURDIR))
+TARGET		:=	n3ds-paint
 BUILD		:=	build
 SOURCES		:=	source
 DATA		:=	data

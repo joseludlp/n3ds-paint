@@ -33,9 +33,10 @@ jobs:
 
       - name: Install makerom
         run: |
-          curl -sL https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.19.0/makerom-v0.19.0-ubuntu_x86_64.zip -o /tmp/makerom.zip
-          unzip -o /tmp/makerom.zip -d /tmp/makerom_bin
-          install -m 755 /tmp/makerom_bin/makerom /usr/local/bin/makerom
+          git clone --depth 1 https://github.com/3DSGuy/Project_CTR.git /tmp/Project_CTR
+          make -C /tmp/Project_CTR/makerom deps
+          make -C /tmp/Project_CTR/makerom
+          install -m 755 /tmp/Project_CTR/makerom/bin/makerom /usr/local/bin/makerom
 
       - name: Build .3dsx and .cia
         run: |

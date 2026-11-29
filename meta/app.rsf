@@ -3,7 +3,7 @@ BasicInfo:
   CompanyCode             : "00"
   ProductCode             : "CTR-H-PNT3"
   ContentType             : Application
-  Logo                    : None
+  Logo                    : Homebrew
 
 TitleInfo:
   UniqueId                : 0xF8A3D
@@ -44,12 +44,6 @@ AccessControlInfo:
   FileSystemAccess:
     - DirectSdmc
     - DirectSdmcWrite
-
-  IoAccessControl: []
-
-  InterruptNumbers: []
-  MemoryMapping: []
-  IORegisterMapping: []
 
   SystemCallAccess:
     ControlMemory: 1

@@ -1,0 +1,52 @@
+name: Build N3DS Paint (.3dsx & .cia)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git build-essential ca-certificates
+
+      - name: Configure git safe directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Build bannertool
+        run: |
+          git clone --recursive https://github.com/Epicpkmn11/bannertool.git /tmp/bannertool
+          make -C /tmp/bannertool
+          make -C /tmp/bannertool install
+
+      - name: Build makerom
+        run: |
+          git clone https://github.com/3DSGuy/Project_CTR.git /tmp/Project_CTR
+          make -C /tmp/Project_CTR/makerom deps
+          make -C /tmp/Project_CTR/makerom
+          install -m 755 /tmp/Project_CTR/makerom/bin/makerom /usr/local/bin/makerom
+
+      - name: Build .3dsx and .cia
+        run: |
+          make clean
+          make
+          make cia
+
+      - name: Upload 3DS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: n3ds-paint-release
+          path: |
+            n3ds-paint.3dsx
+            n3ds-paint.cia
+            n3ds-paint.smdh

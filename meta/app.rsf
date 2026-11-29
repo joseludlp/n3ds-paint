@@ -1,9 +1,9 @@
 BasicInfo:
   Title                   : "Pintura 3DS"
   CompanyCode             : "00"
-  ProductCode             : "CTR-P-PNT3"
+  ProductCode             : "CTR-H-PNT3"
   ContentType             : Application
-  Logo                    : Homebrew
+  Logo                    : None
 
 TitleInfo:
   UniqueId                : 0xF8A3D
@@ -20,70 +20,46 @@ AccessControlInfo:
   IdealProcessor                : 0
   AffinityMask                  : 1
   Priority                      : 16
+  ResourceLimitCategory         : Application
   MaxCpu                        : 0x9E
-  CoreVersion                   : 2
-  DescVersion                   : 2
-  ReleaseKernelMajor            : "02"
-  ReleaseKernelMinor            : "33"
   MemoryType                    : Application
+  SystemMode                    : 64MB
   HandleTableSize               : 512
   DisableDebug                  : false
   EnableForceDebug              : false
-  CanWriteSharedPage            : true
+  CanWriteSharedPage            : false
   CanUsePrivilegedPriority      : false
-  CanUseNonAlphabetAndNumber    : true
+  CanUseNonAlphabetAndNumber    : false
   PermitMainFunctionArgument    : true
-  CanShareDeviceMemory          : true
+  CanShareDeviceMemory          : false
   RunnableOnSleep               : false
-  SpecialMemoryArrange          : true
-  ResourceLimitCategory         : Application
+  SpecialMemoryArrange          : false
 
-  # New 3DS speedups & memory modes
-  SystemMode                    : 64MB
-  SystemModeExt                 : 124MB
-  CpuSpeed                      : 804MHz
-  EnableL2Cache                 : true
+  CoreVersion                   : 2
+  DescVersion                   : 2
 
-  # SD card & filesystem access
+  ReleaseKernelMajor            : "02"
+  ReleaseKernelMinor            : "33"
+
   FileSystemAccess:
     - DirectSdmc
     - DirectSdmcWrite
 
-  IoAccessControl:
-    - FsMountNand
-    - FsMountNandRoWrite
-    - FsMountTwln
-    - FsMountWnand
-    - FsMountCardSpi
-    - UseSdif3
-    - CreateSeed
-    - UseCardSpi
+  IoAccessControl: []
 
-  InterruptNumbers:
-  MemoryMapping:
-    - 0x1f000000-0x1f5fffff:r
-  IORegisterMapping:
-    - 0x10000000-0x10ffffff:r
+  InterruptNumbers: []
+  MemoryMapping: []
+  IORegisterMapping: []
 
   SystemCallAccess:
     ControlMemory: 1
     QueryMemory: 2
     ExitProcess: 3
-    GetProcessAffinityMask: 4
-    SetProcessAffinityMask: 5
-    GetProcessIdealProcessor: 6
-    SetProcessIdealProcessor: 7
     CreateThread: 8
     ExitThread: 9
     SleepThread: 10
     GetThreadPriority: 11
     SetThreadPriority: 12
-    GetThreadAffinityMask: 13
-    SetThreadAffinityMask: 14
-    GetThreadIdealProcessor: 15
-    SetThreadIdealProcessor: 16
-    GetCurrentProcessorNumber: 17
-    Run: 18
     CreateMutex: 19
     ReleaseMutex: 20
     CreateSemaphore: 21
@@ -103,28 +79,17 @@ AccessControlInfo:
     CloseHandle: 35
     WaitSynchronization1: 36
     WaitSynchronizationN: 37
-    SignalAndWait: 38
     DuplicateHandle: 39
     GetSystemTick: 40
-    GetHandleInfo: 41
-    GetSystemInfo: 42
     GetProcessInfo: 43
-    GetThreadInfo: 44
     ConnectToPort: 45
     SendSyncRequest1: 46
     SendSyncRequest2: 47
     SendSyncRequest3: 48
     SendSyncRequest4: 49
     SendSyncRequest: 50
-    OpenProcess: 51
-    OpenThread: 52
     GetProcessId: 53
-    GetProcessIdOfThread: 54
     GetThreadId: 55
-    GetResourceLimit: 56
-    GetResourceLimitLimitValues: 57
-    GetResourceLimitCurrentValues: 58
-    GetThreadContext: 59
     Break: 60
     OutputDebugString: 61
 
@@ -137,10 +102,10 @@ AccessControlInfo:
     - fs:USER
     - gsp::Gpu
     - hid:USER
-    - ir:rst
     - ndm:u
     - ptm:u
-    - ptm:sysm
+    - pxi:dev
+    - soc:U
 
 SystemControlInfo:
   SaveDataSize: 0KB
@@ -149,18 +114,9 @@ SystemControlInfo:
   Dependency:
     am: 0x0004013000001502L
     cfg: 0x0004013000001702L
-    codec: 0x0004013000001802L
     dsp: 0x0004013000001a02L
-    gpio: 0x0004013000001b02L
     gsp: 0x0004013000001c02L
     hid: 0x0004013000001d02L
-    i2c: 0x0004013000001e02L
-    mcu: 0x0004013000001f02L
-    mic: 0x0004013000002002L
     ndm: 0x0004013000002b02L
-    nim: 0x0004013000002c02L
-    nwm: 0x0004013000002d02L
     ptm: 0x0004013000002202L
-    ro: 0x0004013000003702L
     socket: 0x0004013000002e02L
-    ssl: 0x0004013000002f02L
